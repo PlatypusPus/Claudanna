@@ -162,13 +162,19 @@ systemctl --user daemon-reload
 systemctl --user enable --now claude-mention-bot
 ```
 
+### Summarize a chat
+
+`@claude summarize this chat` summarizes up to the last 100 messages of the chat you type it in. `@claude summarize last 50` reads fewer. To summarize one message, reply to it with `@claude summarize this`.
+
+This needs the WhatsApp server from Part 1 on the same machine. The bot's own code fetches the messages and gives them to Claude as text. The summary covers only what that server has saved, and everyone in the chat sees it. Other chats can't be summarized this way: use **Code > WhatsApp** for those.
+
 ### How it stays safe
 
 - **Only the owner can trigger it.** It uses the sender ID from WhatsApp, never a name, a number in the text or a quoted message. `sender.test.js` checks this against Baileys' own decoder. Anything sent from your account counts as you, including WhatsApp Web and other linked bots.
 - **Strict trigger.** The text must start with `@claude` and a space. Forwards, edits, statuses and channels are ignored.
 - **No loops or repeats.** It records its own message IDs and every ID it has handled, and ignores messages older than 60 seconds or sent before it started.
-- **Claude has no tools.** It runs with no built-in tools, no MCP servers, no user settings, one turn and an empty folder. Questions go in through standard input, never a shell command. Quoted text is labelled as untrusted.
-- **No other chat history.** Claude sees only your question and the message you quote.
+- **Claude has no tools.** It runs with no built-in tools, no MCP servers, no user settings, one turn and an empty folder. Questions go in through standard input, never a shell command. Quoted and chat messages are labelled as untrusted.
+- **Only this chat.** Claude sees your question and the message you quote. For a summary request, it also sees recent messages from that same chat. The bot first checks that your request, matched by its unique message ID, is among the messages it fetched. If not, it refuses. Deleted messages are left out.
 - **Limits.** One request at a time, 90 seconds each, 20 an hour, and 1,500 characters per reply.
 - **Off switch.** Send `@claude off` or `@claude on` in any chat. It is remembered across restarts.
 

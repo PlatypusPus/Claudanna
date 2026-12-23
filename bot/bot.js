@@ -6,6 +6,7 @@ import { homedir } from 'node:os'
 import makeWASocket, { Browsers, DisconnectReason, generateMessageIDV2, makeCacheableSignalKeyStore, useMultiFileAuthState } from 'baileys'
 import pino from 'pino'
 import { askClaude } from './claude.js'
+import { chatHistory, summaryCount } from './history.js'
 import { checkTrigger } from './trigger.js'
 
 process.umask(0o077)
@@ -45,7 +46,7 @@ async function reply(t, msg, text) {
   const id = generateMessageIDV2(sock.user?.id)
   handled.add(id) // recorded before sending, so the bot never answers itself
   save()
-  const full = `[Claude] ${text}`
+  const full = `[Claude] ${text.replaceAll('**', '*')}` // WhatsApp bold is *one star*
   const body = full.length > MAX_REPLY_CHARS ? full.slice(0, MAX_REPLY_CHARS - 1) + '…' : full
   const m = await sock.sendMessage(t.jid, { text: body }, { quoted: msg, messageId: id, ephemeralExpiration: t.expiration })
   sent.set(id, m?.message)
@@ -53,11 +54,21 @@ async function reply(t, msg, text) {
   log('replied', t.jid)
 }
 
+// The message server files direct chats under phone numbers, while WhatsApp may use a @lid address.
+async function chatAddresses({ remoteJid, remoteJidAlt }) {
+  if (!remoteJid.endsWith('@lid')) return [remoteJid]
+  const pn = await sock.signalRepository.lidMapping.getPNForLID(remoteJid)
+  return [...new Set([pn, remoteJidAlt].map(bare).filter(j => j?.endsWith('@s.whatsapp.net')))]
+}
+
 async function answer(t, msg) {
   if (!state.enabled) return
   let text
   try {
-    text = await askClaude(t.question, t.quoted)
+    const count = summaryCount(t)
+    const history = count ? await chatHistory(await chatAddresses(msg.key), t.id, count) : ''
+    text = count && !history ? 'I have no saved messages from this chat to summarize.'
+      : await askClaude(count ? 'Summarize this chat.' : t.question, { quoted: t.quoted, history })
   } catch (e) {
     log(e.message)
     text = "Sorry, I couldn't answer that."
