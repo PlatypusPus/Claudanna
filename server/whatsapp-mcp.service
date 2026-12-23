@@ -1,0 +1,13 @@
+[Unit]
+Description=whatsapp-mcp daemon
+
+[Service]
+Type=exec
+ExecStart=%h/src/mcp-whatsapp/bin/whatsapp-mcp -store %h/.local/share/whatsapp-mcp serve
+Environment=WHATSAPP_MCP_ADDR=127.0.0.1:8765
+UMask=0077
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

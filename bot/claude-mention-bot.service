@@ -1,0 +1,14 @@
+[Unit]
+Description=@claude WhatsApp mention bot
+
+[Service]
+Type=exec
+WorkingDirectory=%h/src/claude-mention-bot
+ExecStart=%h/.local/node/bin/node bot.js
+Environment=BOT_SEND=all
+UMask=0077
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

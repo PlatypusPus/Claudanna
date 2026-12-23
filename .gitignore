@@ -1,0 +1,8 @@
+node_modules/
+# WhatsApp logins and message history must never be committed
+*.db
+*.db-*
+auth/
+state.json
+store/
+*.log

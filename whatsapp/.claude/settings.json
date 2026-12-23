@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__whatsapp__search_contacts",
+      "mcp__whatsapp__list_chats",
+      "mcp__whatsapp__get_chat",
+      "mcp__whatsapp__list_messages",
+      "mcp__whatsapp__get_message_context"
+    ],
+    "ask": [
+      "mcp__whatsapp__send_message",
+      "mcp__whatsapp__send_reply",
+      "mcp__whatsapp__send_file",
+      "mcp__whatsapp__send_audio_message",
+      "mcp__whatsapp__send_contact_card",
+      "mcp__whatsapp__send_poll",
+      "mcp__whatsapp__send_poll_vote",
+      "mcp__whatsapp__send_reaction",
+      "mcp__whatsapp__send_typing",
+      "mcp__whatsapp__send_presence",
+      "mcp__whatsapp__create_event",
+      "mcp__whatsapp__edit_message",
+      "mcp__whatsapp__delete_message",
+      "mcp__whatsapp__mark_read",
+      "mcp__whatsapp__mark_chat_read",
+      "mcp__whatsapp__create_group",
+      "mcp__whatsapp__leave_group",
+      "mcp__whatsapp__join_group_with_link",
+      "mcp__whatsapp__get_group_invite_link",
+      "mcp__whatsapp__update_group_participants",
+      "mcp__whatsapp__set_group_name",
+      "mcp__whatsapp__set_group_topic",
+      "mcp__whatsapp__set_group_announce",
+      "mcp__whatsapp__set_group_locked",
+      "mcp__whatsapp__block_contact",
+      "mcp__whatsapp__unblock_contact",
+      "mcp__whatsapp__set_privacy_setting",
+      "mcp__whatsapp__set_status_message",
+      "mcp__whatsapp__transcribe_audio",
+      "mcp__whatsapp__download_media",
+      "mcp__whatsapp__request_sync"
+    ]
+  }
+}

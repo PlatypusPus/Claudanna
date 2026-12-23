@@ -1,0 +1,7 @@
+{
+  "name": "claude-mention-bot",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "dependencies": { "baileys": "7.2.4" }
+}
